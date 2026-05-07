@@ -73,7 +73,7 @@
         <a href="#method-section" class="outline-link" data-outline-link="method-section">Method</a>
         <a href="#teaser-section" class="outline-link" data-outline-link="teaser-section">Teaser</a>
         <a href="#generalization-section" class="outline-link" data-outline-link="generalization-section">HOG / HOT</a>
-        <a href="#recovery-section" class="outline-link" data-outline-link="recovery-section">GRAB</a>
+        <a href="#recovery-section" class="outline-link" data-outline-link="recovery-section">Zero-Shot</a>
         <a href="#longhorizon-section" class="outline-link" data-outline-link="longhorizon-section">Long Seq.</a>
         <a href="#perception-section" class="outline-link" data-outline-link="perception-section">VLM</a>
         <a href="#results-section" class="outline-link" data-outline-link="results-section">Hands</a>
@@ -126,7 +126,7 @@
                 <span class="title-sub">Learning Generalizable Hand-Object Tracking <br>without Human Demonstration</span>
               </h1>
               <p class="has-text-centered demo-desc hero-stagger hero-stagger--4" style="max-width: 860px; margin: 1.25rem auto 0;">
-                This work learns generalizable hand-object tracking controllers purely from synthetic data.
+                This work learns generalizable hand-object tracking controllers purely from synthetic data, without any human demonstrations.
                 HOG synthesizes diverse hand-object trajectories, and HOT tracks them robustly across objects, long-horizon sequences, and different dexterous hands.
               </p>
               <div class="column has-text-centered hero-stagger hero-stagger--5">
@@ -621,7 +621,7 @@
         <h2 class="title is-3 has-text-centered demo-title section-heading reveal">1. HOG Synthetic Trajectories / HOT Tracking Results <a href="#generalization-section" class="heading-anchor" aria-label="Link to this section">#</a></h2>
         <p class="has-text-centered demo-desc reveal">
           HOG generates diverse, large-scale, and uniformly distributed trajectories.
-          HOT learns robust hand-object interaction dynamics via tracking the .
+          HOT learns robust hand-object interaction dynamics by tracking these synthesized trajectories.
         </p>
         <div class="demo-tabs" id="demo-tabs-generalization" role="tablist">
           <button type="button" class="demo-tab active" data-video="static/videos/part1_sword_grasp.mp4" data-label="Sword grasp" aria-selected="true">Grasp</button>
@@ -643,7 +643,7 @@
 
     <section class="section demo-section hero is-small is-light" id="recovery-section">
       <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered demo-title section-heading reveal">2. Zero-Shot Tracking on GRAB Dataset <a href="#recovery-section" class="heading-anchor" aria-label="Link to this section">#</a></h2>
+        <h2 class="title is-3 has-text-centered demo-title section-heading reveal">2. Zero-Shot Tracking from Generated and Human HOI References <a href="#recovery-section" class="heading-anchor" aria-label="Link to this section">#</a></h2>
         <p class="has-text-centered demo-desc reveal">
           HOT zero-shot tracks challenging hand-object sequences from GRAB, and also accepts text-conditioned interaction goals such as Text2HOI prompts.
         </p>
