@@ -93,6 +93,15 @@ function scrollToTop() {
     });
 }
 
+function scrollElementNearTop(element, offset) {
+    if (!element) return;
+    var top = window.scrollY + element.getBoundingClientRect().top - (offset || 16);
+    window.scrollTo({
+        top: Math.max(0, top),
+        behavior: 'smooth'
+    });
+}
+
 // Show/hide scroll to top button
 window.addEventListener('scroll', function() {
     const scrollButton = document.querySelector('.scroll-to-top');
@@ -492,6 +501,7 @@ function setupMethodOverviewPanels() {
     var hotspots = Array.from(document.querySelectorAll('.how-method-hotspot'));
     var panels = Array.from(document.querySelectorAll('.how-method-panel[data-method-panel-content]'));
     var emptyState = document.querySelector('.how-method-empty[data-method-empty]');
+    var plannerCard = document.querySelector('.how-method-panel[data-method-panel-content="planner"] .how-model-card');
     if (!hotspots.length || !panels.length || !emptyState) return;
 
     function setActivePanel(panelKey) {
@@ -512,7 +522,13 @@ function setupMethodOverviewPanels() {
 
     hotspots.forEach(function(button) {
         button.addEventListener('click', function() {
-            setActivePanel(button.getAttribute('data-method-panel'));
+            var panelKey = button.getAttribute('data-method-panel');
+            setActivePanel(panelKey);
+            if (panelKey === 'planner') {
+                requestAnimationFrame(function() {
+                    scrollElementNearTop(plannerCard, 18);
+                });
+            }
         });
     });
 
@@ -524,6 +540,7 @@ function setupPlannerSkillTabs() {
     var panels = Array.from(document.querySelectorAll('.how-planner-skill-panel[data-skill-content]'));
     var emptyState = document.querySelector('[data-planner-empty]');
     var hotspotWrap = document.querySelector('.how-planner-hotspots');
+    var plannerCard = document.querySelector('.how-method-panel[data-method-panel-content="planner"] .how-model-card');
     var placeholderPanel = document.querySelector('.how-planner-skill-panel[data-skill-content="placeholder"]');
     var placeholderTitle = document.getElementById('how-planner-placeholder-title');
     var placeholderText = document.getElementById('how-planner-placeholder-text');
@@ -578,6 +595,9 @@ function setupPlannerSkillTabs() {
     tabs.forEach(function(tab) {
         tab.addEventListener('click', function() {
             setActiveSkill(tab.getAttribute('data-skill-panel'));
+            requestAnimationFrame(function() {
+                scrollElementNearTop(plannerCard, 18);
+            });
         });
     });
 
