@@ -1,5 +1,5 @@
 // Service Worker — cache-first for static assets, network-first for HTML
-const CACHE_NAME = 'hot-site-v1';
+const CACHE_NAME = 'hot-site-v3';
 
 // Assets to pre-cache on install (critical CSS/JS)
 const PRECACHE = [
